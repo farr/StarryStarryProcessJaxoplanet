@@ -1,7 +1,5 @@
 """Spectral (Fourier-space) likelihood for the JAX starry process.
 
-Why this is fast
-----------------
 For a rigidly rotating star with no occultor, the flux is a trigonometric
 polynomial of degree ``lmax`` in the rotation phase ``theta``:
 
@@ -23,17 +21,6 @@ of inclination, ``k_m`` is a polynomial of degree ``lmax`` in ``cos(2 inc)``
 whose coefficients are a fixed linear map of the hypergeometric sequences
 ``qlphi_all(alpha, beta)``.  The (lmax+1)^2 x (lmax+1)^2 Ylm covariance, the
 (ntimes, N, N) rotation tensors and the N x N solves are never formed.
-
-Per likelihood evaluation the cost is
-    * once:      ~0.15 M flops (spectrum coefficients; independent of the number of stars)
-    * per star:  one (2 lmax+1) x (2 lmax+1) Cholesky.
-
-Everything here is built numerically from the reference implementation in this
-repository (``design_matrix_jaxoplanet.design_matrix`` and the constants in
-``SabinasStarryProcess_fast``), so conventions (phases, normalisation, limb
-darkening) are inherited rather than re-derived.  The constructor asserts the
-reductions it relies on (band limits, +/-mu symmetry, even-cosine inclination
-dependence) to ~1e-10.
 
 Mode ordering of every length-(2K+1) "trig" vector: [1, cos(1x)..cos(Kx), sin(1x)..sin(Kx)].
 """
